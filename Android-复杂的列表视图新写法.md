@@ -71,7 +71,7 @@ MultiType 的源码关系：
 
 ```groovy
 dependencies {
-    compile 'me.drakeet.multitype:multitype:2.3.3'
+    compile 'me.drakeet.multitype:multitype:2.3.4'
 }
 ```
 
@@ -79,7 +79,7 @@ dependencies {
 
 ```groovy
 dependencies {
-    compile('me.drakeet.multitype:multitype:2.3.3', {
+    compile('me.drakeet.multitype:multitype:2.3.4', {
        exclude group: 'com.android.support'
     })
     compile 'com.android.support:recyclerview-v7:你选择的版本'
@@ -650,70 +650,4 @@ adapter.notifyDataSetChanged();
 
   一个 Material Design 的关于页面，核心基于 MultiType，包含了多种 items，美观，容易使用。
 
-  ![](http://ww2.sinaimg.cn/large/86e2ff85gw1f93gq2tevbj21700pcjyp.jpg)
-
-- [线性和网格布局混排](https://github.com/drakeet/MultiType/tree/master/sample/src/main/java/me/drakeet/multitype/sample/grid)
-
-  使用 `MultiType` 和 `GridLayoutManager` 实现网格和线性混合布局，实现一个选集页面。
-
-  <img src="http://ww1.sinaimg.cn/large/86e2ff85gw1f96yfddvksj21401z479t.jpg" width=270 height=486/>
-
-- [drakeet/TimeMachine](https://github.com/drakeet/TimeMachine)
-
-  TimeMachine 使用了 **MultiType** 来创建一个复杂的聊天页面，页面和需求虽然复杂，但使用 **MultiType** 显得轻松简单。
-
-  <img src="http://ww1.sinaimg.cn/large/86e2ff85gw1f96yg01b5nj20k00zkgng.jpg" width="270" height="486"/> <img src="http://ww3.sinaimg.cn/large/86e2ff85gw1f94i6ysea2j20k00zkmzn.jpg" width="270" height="486"/>
-
-- [类似 Bilibili iOS 端首页](https://github.com/drakeet/MultiType/tree/master/sample/src/main/java/me/drakeet/multitype/sample/bilibili)
-
-  使用 `MultiType` 实现类似 Bilibili iOS 端首页复杂的多类型列表视图，包括嵌套横向 `RecyclerView`.
-
-  <img src="http://ww3.sinaimg.cn/large/86e2ff85gw1f96ygmroy0j21401z4nl9.jpg" width="270" height="486"/>
-  
-附：一个第三方示例，[采用真实的网络请求数据演示 MultiType 框架的用法 by WanLiLi](https://github.com/WanLiLi/MultiTypeDemo). 点评：看了下，代码不够清爽，但实现效果十分不错。
-  
-# Q & A
-
-- **Q: 全局类型池的主要作用是什么，能取消全局的使用吗？**
-
-  A: 全局类型池的主要作用是，注册一些能够各个地方复用的类型，可以存一些比如：Line、Space、Header、LoadMoreFooter. 默认情况下，全局类型池是不会生效的，只有你调用 `adapter.applyGlobalMultiTypePool()` 使用全局类型池，它才会被应用，并加入到你当下的局部类型池中。没有调用这一行代码，全局的就不会参入你的局部类型池。也就是说，终归都是局部类型池，只是你确定使用全局的时候，它会把全局的拷贝一份，然后加入到你这个局部类型池中。
-  
-- **Q: 使用全局类型的话，只能是在 Application 中进行注册吗？**
-
-  A: 不，只是推荐这么做而已。在 `Application` 初始注册，能够确保类型在使用之前就注册好。另外，位置统一固定，有利于寻找代码。不然出了问题，你需要到处寻找是在哪注册了全局类型。注册全局的代码如果分散到各个地方，就不好控制和追寻，因此最好统一一个地方注册。换一个角度来说，注册全局类型的动作存在着约定性，约定的东西、可被破坏的东西，有时会比较不可靠，**因此能够使用局部类型池的情况，最好使用局部类型池。**
-  
-- **Q: 为什么不全然使用全局类型池？**
-
-  A: **MultiType** 最早的版本是只支持全局类型池的，因为它带来的好处诸多，但随着更多人使用，它的问题也逐渐暴露出来。一，全局类型池的注册容易分散到许多地方，这是无法约束的，会导致代码难以追寻。二，如果使用不当，可能引起内存泄漏问题，我自己是不会写出内存泄漏的代码的，但如果提供了可能性，就有很多人会趟上去。三，为了解决一对多的问题，我想了许多方案，很多几乎写好了，但都被推翻了，后来我发现，这些麻烦，都是因为一开始基于全局类型池引起的，那些方案固然都可以，但会使代码变得复杂，我不喜欢。
-  
-- **Q: 觉得 MultiType 不够精简，应该怎么做？**
-
-  A: 在前面 "设计思想" 中我们谈到：_MultiType 或许不是使用起来最简单的，但很可能是使用起来最灵活的。_其中的缘由是它高度可定制、可拓展，而不是把一些路封死。作为一个基础类库，简单和灵活需要一个均衡点，过度精简便要以失去灵活性为代价。如果觉得 **MultiType** 不够精简，想将它修改得更加容易使用，我推荐的方式是去继承 `MultiTypeAdapter` 或 `ItemViewProvider`，甚至你可以重新实现一个 `TypePool` 再设置给 `MultiTypeAdapter`. 我们不应该直接到底层去修改、破坏它们。总之，利用开放接口或继承的做法不管对于 **MultiType** 还是其它开源库，都应该是定制的首选。
-  
-- **Q: 在 `ItemViewProvider` 中如何拿到 `Context` 对象？**
-
-  A: 有人问我说，他在 `ItemViewProvider` 里使用 [Glide](https://github.com/bumptech/glide) 来加载图片需要获取到 Activity `Context` 对象，要怎么才能拿到 `Context` 对象？这是一个特别简单的问题，但我想既然有人问，应该比较典型，我就详细解答下：首先，在 Android 开发中，任何 `View` 对象都能通过 `view.getContext()` 拿到 `Context` 对象，这些对象本质上都是 `Activity` 对象的引用。而在我们的 `ItemViewProvider` 中，可以通过 `holder.itemView.getContext()` 获取到 `Context` 对象，也可以通过 viewHolder 的任意 `View` 对象 `getContext()` 方法拿到 `Context` 对象. `Context` 中文释义是 _"上下文对象"_，一般情况下，都是由 `Activity` 传递给 `View`s，`View`s 内部再进行传递。比如我们使用 `RecyclerView`，`Activity` 会将它的 `Context` 传递给 `RecyclerView`，`RecyclerView` 再传递给 `Adapter`，`Adapter` 再传递给 `ViewHolder` 的 `itemView`，`itemView` 再传递给它的各个子 `View`s，传递来传递去，其实都是同一个对象的引用。
-  
-  总而言之，拿到 `Context` 对象非常简单，只要你能拿到一个 `View` 对象，调用 `view.getContext()` 即可。另外，也可以参考 _[与 provider 通讯](#与-viewprovider-通讯)_ 章节，我们可以很方便地给 `provider` 传递任何对象进去，包括 `Context` 对象。
-  
-- **Q：如何在 `ItemViewProvider` 中获取到 item position？**
-
-  A: 从 v2.3.0 版本开始，只需要在你的 `ItemViewProvider` 子类里调用 `getPosition()` 方法即可。如果低于 v2.3.0 版本，可以调用 `holder.getAdapterPosition()` 获得同样结果。
-
-# 感谢
-
-在 **MultiType** 开发维护过程中，很多朋友给了我很多反馈，我也非常乐意于与大家交流，有问必答，因为这是一个难得不错的项目，它比较接近我心中对于一个完美项目的要求：设计精巧，代码干净漂亮。
-
-我向来是不太在意项目的 star 数目的，但热衷于把我的好东西分享给更多人使用，因此在[我的 GitHub](https://github.com/drakeet) 首页我不会把我一些高 star 项目摆出来，而是放一些我觉得代码相对比较好的项目。这是我的动力，我想写一份完美的代码，就像王垠的 40 行一样，达到自觉得天衣无缝、犹如天神衣袖般的优雅，嗯，要是哪天我做到了，我就停止开源，哈哈。
-
-话说回来，这个项目，特别感谢大家的帮忙、反馈，感谢一些朋友的 PR、贡献和推荐，是你们让我觉得开源是一件除了完善自我之外 还充满了意义的一件事情 -- 能够与更多人协同，能够面向更宽广的世界，谢谢大家！以下是感谢名单：
-
-[70kg](https://github.com/70kg)、[zubinxiong](https://github.com/zubinxiong)、[WanLiLi](https://github.com/WanLiLi)、[代码家](https://github.com/daimajia)、[CaMnter](https://github.com/CaMnter)、[android-xiaowei](https://github.com/android-xiaowei)、[burgessjp](https://github.com/burgessjp)、[lixi0912](https://github.com/lixi0912)、[simidaxu](https://github.com/simidaxu)、[咕咚](https://github.com/maoruibin)、[LuckyJayce](https://github.com/LuckyJayce)、[BelongsH](https://github.com/BelongsH)、[tmexcept](https://github.com/tmexcept)、[TellH](https://github.com/TellH)、[Ray Pan](https://github.com/Panl)、[Zack](https://github.com/DearZack)、[Chris](https://github.com/ChrisZou)
-
-# 引用文献
-
-- 《Android 内存泄漏案例和解析》https://drakeet.me/android-leaks
-- 《Android 复杂的多类型列表视图新写法：MultiType》https://drakeet.me/multitype
-- 《使用 Google AutoValue 自动生成代码》http://tedyin.me/2016/04/11/auto-value/
-- 我的个人博客 http://drakeet.me
-- **MultiType** 源代码 https://github.com/drakeet/MultiType
+  ![](http://ww2.sinaimg.cn/large/86e2ff85gw1f93gq2tevbj21700
