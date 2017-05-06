@@ -57,7 +57,7 @@
 
 MultiType 的源码关系：
 
-[![](http://ws1.sinaimg.cn/large/86e2ff85gy1ffbsh6kn4fj233r23l4qp.jpg)](http://ws1.sinaimg.cn/large/86e2ff85gy1ffbsh6kn4fj233r23l4qp.jpg)
+![](http://ww1.sinaimg.cn/large/86e2ff85gy1ffbztdjqoej233r23ltks.jpg)
 
 # MultiType 基础用法
 
